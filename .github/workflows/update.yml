@@ -37,10 +37,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # generated_at だけの変更ではコミットしない
-          if git diff --quiet -I '"generated_at"' -- docs/data/data.json; then
+          if [ -z "$(git diff -U0 -- docs/data/data.json | grep '^[-+] ' | grep -v '"generated_at"')" ]; then
             echo "変更なし"
             exit 0
           fi
           git add docs/data/data.json
           git commit -m "ポイント更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          git pull --rebase
           git push

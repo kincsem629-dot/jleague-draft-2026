@@ -260,6 +260,7 @@ def main():
     manual_awards = json.loads((CONFIG / "awards.json").read_text(encoding="utf-8"))
 
     owner = {t: p["name"] for p in league["players"] for t in p["teams"]}
+    team_order = {t: i for i, t in enumerate(owner)}  # 同点時の並びを毎回同じにする
     j1_teams = set(owner)
 
     j1 = fetch_data_site_matches(URL_J1, "J1")
@@ -279,7 +280,7 @@ def main():
         "levain": {"pts": 0, "status": "", "log": []},
         "emperor": {"pts": 0, "status": "", "log": []},
         "awards": [], "awards_pts": 0,
-    } for t in j1_teams}
+    } for t in owner}
 
     # J1 勝ち点
     for m in j1:
@@ -395,7 +396,7 @@ def main():
             "awards": sum(c["awards_pts"] for c in cs),
             "total": sum(c["total"] for c in cs),
         })
-    players.sort(key=lambda p: -p["total"])
+    players.sort(key=lambda p: (-p["total"], p["index"]))
     for p in players:
         p["rank"] = 1 + sum(1 for q in players if q["total"] > p["total"])
 
@@ -421,21 +422,21 @@ def main():
             [m for m in emperor if keep_cup(m, {"ラウンド16", "準々決勝", "準決勝", "決勝戦"})]:
         schedule.append({k: m.get(k) for k in ("comp", "section", "date", "time", "home", "away",
                                                "hs", "as", "pk", "venue", "done")})
-    schedule.sort(key=lambda m: (m["date"] or "9999", m["time"] or ""))
+    schedule.sort(key=lambda m: (m["date"] or "9999", m["time"] or "", m["comp"], m["home"]))
 
-    events.sort(key=lambda e: (e["date"] or "", e["team"]))
+    events.sort(key=lambda e: (e["date"] or "", team_order[e["team"]], e["reason"]))
     out = {
         "title": league["title"],
         "season": league["season"],
         "generated_at": datetime.now(JST).strftime("%Y-%m-%d %H:%M"),
         "progress": {"j1_done": j1_done, "j1_total": j1_total, "season_complete": season_complete},
         "players": players,
-        "clubs": sorted(clubs.values(), key=lambda c: -c["total"]),
+        "clubs": sorted(clubs.values(), key=lambda c: (-c["total"], team_order[c["team"]])),
         "awards": awards,
         "standings_j1": sorted(
             ({"team": t, "owner": owner[t], **c["league"], "gd": c["league"]["gf"] - c["league"]["ga"]}
              for t, c in clubs.items()),
-            key=lambda r: (-r["pts"], -r["gd"], -r["gf"])),
+            key=lambda r: (-r["pts"], -r["gd"], -r["gf"], team_order[r["team"]])),
         "fouls": fouls,
         "scorers": scorers[:10],
         "events": events,
