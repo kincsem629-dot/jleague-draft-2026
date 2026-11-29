@@ -1,7 +1,7 @@
 {
  "title": "Jリーグ ドラフトゲーム 2026/27",
  "season": "2026/27",
- "generated_at": "2026-11-29 18:50",
+ "generated_at": "2026-11-29 18:51",
  "progress": {
   "j1_done": 167,
   "j1_total": 380,
@@ -491,36 +491,6 @@
    "total": 15
   },
   {
-   "team": "G大阪",
-   "owner": "あつお",
-   "league": {
-    "pts": 15,
-    "played": 16,
-    "w": 3,
-    "d": 6,
-    "l": 7,
-    "gf": 18,
-    "ga": 26
-   },
-   "levain": {
-    "pts": -3,
-    "status": "4回戦敗退",
-    "log": [
-     "4回戦 敗退 -3"
-    ]
-   },
-   "emperor": {
-    "pts": 2,
-    "status": "勝ち残り",
-    "log": [
-     "3回戦 勝利 +2"
-    ]
-   },
-   "awards": [],
-   "awards_pts": 0,
-   "total": 14
-  },
-  {
    "team": "東京V",
    "owner": "健吾",
    "league": {
@@ -537,6 +507,36 @@
     "status": "2回戦敗退",
     "log": [
      "2回戦 敗退 -3"
+    ]
+   },
+   "emperor": {
+    "pts": 2,
+    "status": "勝ち残り",
+    "log": [
+     "3回戦 勝利 +2"
+    ]
+   },
+   "awards": [],
+   "awards_pts": 0,
+   "total": 14
+  },
+  {
+   "team": "G大阪",
+   "owner": "あつお",
+   "league": {
+    "pts": 15,
+    "played": 16,
+    "w": 3,
+    "d": 6,
+    "l": 7,
+    "gf": 18,
+    "ga": 26
+   },
+   "levain": {
+    "pts": -3,
+    "status": "4回戦敗退",
+    "log": [
+     "4回戦 敗退 -3"
     ]
    },
    "emperor": {
