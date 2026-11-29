@@ -1,0 +1,40 @@
+{
+  "title": "Jリーグ ドラフトゲーム 2026/27",
+  "season": "2026/27",
+  "players": [
+    {"name": "健吾", "teams": ["FC東京", "名古屋", "清水", "東京V", "千葉"]},
+    {"name": "庄野", "teams": ["町田", "広島", "浦和", "横浜FM", "福岡"]},
+    {"name": "カジ", "teams": ["鹿島", "川崎F", "C大阪", "長崎", "京都"]},
+    {"name": "あつお", "teams": ["神戸", "柏", "G大阪", "岡山", "水戸"]}
+  ],
+  "draft_note": "あつおは百年構想リーグ優勝者特典により、1巡目を抽選なしで優先獲得。",
+  "draft": [
+    {"round": 1, "turn": 1, "player": "健吾", "team": "鹿島", "result": "抽選外れ"},
+    {"round": 1, "turn": 1, "player": "庄野", "team": "鹿島", "result": "抽選外れ"},
+    {"round": 1, "turn": 1, "player": "カジ", "team": "鹿島", "result": "抽選当選"},
+    {"round": 1, "turn": 1, "player": "あつお", "team": "神戸", "result": "優先獲得"},
+    {"round": 1, "turn": 2, "player": "健吾", "team": "FC東京", "result": "単独獲得"},
+    {"round": 1, "turn": 2, "player": "庄野", "team": "町田", "result": "単独獲得"},
+    {"round": 2, "turn": 1, "player": "健吾", "team": "名古屋", "result": "単独獲得"},
+    {"round": 2, "turn": 1, "player": "庄野", "team": "広島", "result": "抽選当選"},
+    {"round": 2, "turn": 1, "player": "あつお", "team": "広島", "result": "抽選外れ"},
+    {"round": 2, "turn": 1, "player": "カジ", "team": "川崎F", "result": "単独獲得"},
+    {"round": 2, "turn": 2, "player": "あつお", "team": "柏", "result": "単独獲得"},
+    {"round": 3, "turn": 1, "player": "健吾", "team": "清水", "result": "単独獲得"},
+    {"round": 3, "turn": 1, "player": "庄野", "team": "浦和", "result": "単独獲得"},
+    {"round": 3, "turn": 1, "player": "カジ", "team": "C大阪", "result": "抽選当選"},
+    {"round": 3, "turn": 1, "player": "あつお", "team": "C大阪", "result": "抽選外れ"},
+    {"round": 3, "turn": 2, "player": "あつお", "team": "G大阪", "result": "単独獲得"},
+    {"round": 4, "turn": 1, "player": "健吾", "team": "東京V", "result": "単独獲得"},
+    {"round": 4, "turn": 1, "player": "庄野", "team": "横浜FM", "result": "単独獲得"},
+    {"round": 4, "turn": 1, "player": "カジ", "team": "長崎", "result": "単独獲得"},
+    {"round": 4, "turn": 1, "player": "あつお", "team": "岡山", "result": "単独獲得"},
+    {"round": 5, "turn": 1, "player": "健吾", "team": "京都", "result": "抽選外れ"},
+    {"round": 5, "turn": 1, "player": "カジ", "team": "京都", "result": "抽選当選"},
+    {"round": 5, "turn": 1, "player": "庄野", "team": "福岡", "result": "抽選当選"},
+    {"round": 5, "turn": 1, "player": "あつお", "team": "福岡", "result": "抽選外れ"},
+    {"round": 5, "turn": 2, "player": "健吾", "team": "水戸", "result": "抽選外れ"},
+    {"round": 5, "turn": 2, "player": "あつお", "team": "水戸", "result": "抽選当選"},
+    {"round": 5, "turn": 3, "player": "健吾", "team": "千葉", "result": "単独獲得"}
+  ]
+}

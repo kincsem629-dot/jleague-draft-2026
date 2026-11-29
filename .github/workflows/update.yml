@@ -1,0 +1,46 @@
+name: ポイント更新
+
+on:
+  schedule:
+    # JST 0:30 / 12:30 / 16:30 / 19:30 / 21:30 / 23:00（試合が終わる時間帯に合わせる）
+    - cron: "30 15 * * *"
+    - cron: "30 3 * * *"
+    - cron: "30 7 * * *"
+    - cron: "30 10 * * *"
+    - cron: "30 12 * * *"
+    - cron: "0 14 * * *"
+  push:
+    branches: [main]
+    paths: ["config/**", "scripts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/update.py
+      - name: 変更があればコミット
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # generated_at だけの変更ではコミットしない
+          if git diff --quiet -I '"generated_at"' -- docs/data/data.json; then
+            echo "変更なし"
+            exit 0
+          fi
+          git add docs/data/data.json
+          git commit -m "ポイント更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          git push

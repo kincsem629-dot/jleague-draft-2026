@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jリーグ ドラフトゲーム</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f3ef;
+  --surface: #fcfcfb;
+  --surface-2: #efeee9;
+  --line: #dddcd5;
+  --grid: #e6e5df;
+  --text: #1d1d1b;
+  --text-2: #5b5a54;
+  --text-3: #85847c;
+  --good: #0a7d3b;
+  --bad: #c0392b;
+  --p0: #2a78d6; --p1: #eb6834; --p2: #1baf7a; --p3: #eda100;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --surface-2: #242422; --line: #34342f; --grid: #2a2a27;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e85; --good: #4cc27a; --bad: #ef6f61;
+    --p0: #3987e5; --p1: #d95926; --p2: #199e70; --p3: #c98500;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --surface: #1a1a19; --surface-2: #242422; --line: #34342f; --grid: #2a2a27;
+  --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e85; --good: #4cc27a; --bad: #ef6f61;
+  --p0: #3987e5; --p1: #d95926; --p2: #199e70; --p3: #c98500;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  font-size: 15px; line-height: 1.55; -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 48px; }
+header { padding: 20px 0 8px; }
+h1 { font-size: 20px; margin: 0; letter-spacing: .02em; }
+.meta { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+nav {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; margin-bottom: 8px;
+  border-bottom: 1px solid var(--line); scrollbar-width: none;
+}
+nav button {
+  flex: none; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 14px;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+}
+nav button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+section[hidden] { display: none; }
+h2 { font-size: 16px; margin: 24px 0 10px; }
+h2 small { font-weight: normal; color: var(--text-3); font-size: 12px; margin-left: 6px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 6px; flex: none; }
+.chip {
+  display: inline-flex; align-items: center; font-size: 12px; padding: 1px 8px 1px 6px;
+  border-radius: 999px; background: var(--surface-2); color: var(--text-2); white-space: nowrap;
+}
+.chip .dot { width: 8px; height: 8px; margin-right: 4px; }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.pos { color: var(--good); } .neg { color: var(--bad); } .muted { color: var(--text-3); }
+
+/* 順位カード */
+.podium { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 760px) { .podium { grid-template-columns: repeat(2, 1fr); } }
+.pcard { position: relative; overflow: hidden; }
+.pcard .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.pcard .rank { font-size: 12px; color: var(--text-3); }
+.pcard .name { font-size: 16px; font-weight: 600; }
+.pcard .total { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.pcard .total span { font-size: 13px; font-weight: normal; color: var(--text-3); margin-left: 2px; }
+.pcard .gap { font-size: 12px; color: var(--text-3); min-height: 18px; }
+.pcard dl { display: grid; grid-template-columns: auto auto; margin: 8px 0 0; font-size: 13px; row-gap: 1px; }
+.pcard dt { color: var(--text-2); } .pcard dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.pcard .teams { margin-top: 8px; font-size: 12px; color: var(--text-3); }
+
+/* テーブル */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font-size: 12px; font-weight: 600; color: var(--text-2); text-align: left; background: var(--surface-2); position: sticky; top: 0; }
+th.num { text-align: right; }
+tr:last-child td { border-bottom: 0; }
+td.team { font-weight: 600; }
+td .sub { display: block; font-size: 11px; color: var(--text-3); font-weight: normal; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]::after { content: "↕"; color: var(--text-3); margin-left: 3px; font-size: 10px; }
+th.sorted::after { content: "↓"; color: var(--text); }
+
+/* フィルタ */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.seg { display: inline-flex; background: var(--surface-2); border-radius: 8px; padding: 2px; }
+.seg button {
+  border: 0; background: none; font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px;
+  color: var(--text-2); cursor: pointer; display: inline-flex; align-items: center;
+}
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+
+/* チャート */
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .axis text { fill: var(--text-3); font-size: 11px; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .endlabel { font-size: 12px; fill: var(--text); font-weight: 600; }
+.chart .cross { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--text-2); margin-bottom: 6px; }
+.tip {
+  position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  min-width: 140px; z-index: 3;
+}
+.tip .t { color: var(--text-3); margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tip .r b { font-variant-numeric: tabular-nums; }
+
+/* 日程 */
+#schedule { max-width: 680px; }
+.day { margin-bottom: 14px; }
+.day h3 { font-size: 13px; color: var(--text-2); margin: 0 0 6px; font-weight: 600; }
+.match {
+  display: grid; grid-template-columns: 64px 1fr 76px 1fr; align-items: center; gap: 6px;
+  padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 4px;
+}
+.match .comp { font-size: 11px; color: var(--text-3); line-height: 1.3; }
+.match .tm { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.match .tm span.n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.match .home { justify-content: flex-end; text-align: right; }
+.match .sc { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+.match .sc small { display: block; font-weight: normal; font-size: 11px; color: var(--text-3); }
+.match .win { font-weight: 700; }
+@media (max-width: 480px) {
+  .match { grid-template-columns: 1fr 64px 1fr; }
+  .match .comp { grid-column: 1 / -1; }
+}
+.empty { color: var(--text-3); padding: 20px; text-align: center; }
+
+/* 表彰 */
+.awards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.award .label { font-weight: 600; }
+.award .state { font-size: 11px; padding: 0 6px; border-radius: 4px; margin-left: 6px; vertical-align: 1px; }
+.award .state.final { background: var(--text); color: var(--bg); }
+.award .state.prov { border: 1px solid var(--line); color: var(--text-3); }
+.award .who { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.award .detail { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+
+.rules ol, .rules ul { padding-left: 20px; margin: 6px 0; }
+.rules li { margin: 3px 0; }
+.note { font-size: 12px; color: var(--text-3); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Jリーグ ドラフトゲーム</h1>
+    <div class="meta" id="meta">読み込み中…</div>
+  </header>
+  <nav role="tablist">
+    <button role="tab" data-tab="standings" aria-selected="true">順位</button>
+    <button role="tab" data-tab="clubs">クラブ別</button>
+    <button role="tab" data-tab="schedule">日程・結果</button>
+    <button role="tab" data-tab="awards">表彰・データ</button>
+    <button role="tab" data-tab="rules">ルール・ドラフト</button>
+  </nav>
+
+  <section id="tab-standings">
+    <div class="podium" id="podium"></div>
+    <h2>ポイント推移</h2>
+    <div class="card">
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="chart"></div>
+    </div>
+    <h2>最近のポイント<small>直近の加点・減点</small></h2>
+    <div class="table-wrap"><table id="recent"></table></div>
+  </section>
+
+  <section id="tab-clubs" hidden>
+    <div class="filters" id="club-filter"></div>
+    <div class="table-wrap"><table id="clubs"></table></div>
+    <p class="note">ルヴァン・天皇杯の列は現在の状況。表彰ポイントはシーズン終了後に確定してから加算されます。</p>
+  </section>
+
+  <section id="tab-schedule" hidden>
+    <div class="filters">
+      <div class="seg" id="sch-when"></div>
+      <div class="seg" id="sch-comp"></div>
+      <div class="seg" id="sch-player"></div>
+    </div>
+    <div id="schedule"></div>
+  </section>
+
+  <section id="tab-awards" hidden>
+    <h2>表彰ポイント<small>各3pt・同率は全チームに加算</small></h2>
+    <div class="awards" id="awards"></div>
+    <div class="grid2">
+      <div>
+        <h2>J1順位表</h2>
+        <div class="table-wrap"><table id="j1table"></table></div>
+      </div>
+      <div>
+        <h2>得点ランキング</h2>
+        <div class="table-wrap"><table id="scorers"></table></div>
+        <h2>反則ポイント<small>少ない順</small></h2>
+        <div class="table-wrap"><table id="fouls"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-rules" hidden>
+    <div class="card rules">
+      <h2 style="margin-top:0">ルール</h2>
+      <ul>
+        <li>対象はJ1リーグ 2026/27シーズン、ルヴァンカップ 2026/27、天皇杯 第106回（2026）。</li>
+        <li>ドラフトで選んだ5チームの合計ポイントで争う。</li>
+        <li><b>J1</b>：各チームの勝ち点（勝ち3・引き分け1・負け0）。</li>
+        <li><b>ルヴァンカップ</b>：準々決勝・準決勝・決勝で勝ち抜けるごとに+2pt（優勝で最大+6）。準々決勝敗退は0。4回戦までに敗退したら−3pt。準々決勝から出場するシードチームも同じ扱い。</li>
+        <li><b>天皇杯</b>：3回戦以降で1勝するごとに+2pt（優勝で最大+10）。2回戦を勝って3回戦で敗退した場合は0。2回戦敗退は−3pt。</li>
+        <li><b>表彰</b>：次の該当チームに各+3pt。該当が複数なら全チームに+3pt。
+          <ul>
+            <li>J1最多得点チーム、J1最少失点チーム、最少反則ポイントチーム</li>
+            <li>得点王・アシスト王・MVP・新人賞の受賞者が在籍するチーム（シーズン途中で移籍した場合はシーズン終了時点の所属）</li>
+          </ul>
+        </li>
+        <li>優勝者は豪華ディナーにご招待。費用は2位・3位・4位が1：2：3の比率で負担。</li>
+        <li>総ポイントで並んだ場合の順位決定方法は未定。</li>
+      </ul>
+      <p class="note">試合結果はJリーグ公式データサイトとJFA公式サイトから1日数回自動で取得しています。</p>
+    </div>
+    <h2>ドラフト結果</h2>
+    <div class="podium" id="rosters"></div>
+    <h2>ドラフト履歴<small id="draft-note"></small></h2>
+    <div class="table-wrap"><table id="draft"></table></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  let D, colorOf = {}, ownerOf = {};
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const signed = (n) => (n > 0 ? "+" + n : String(n));
+  const cls = (n) => (n > 0 ? "pos" : n < 0 ? "neg" : "muted");
+  const dot = (player) => `<span class="dot" style="background:var(--p${colorOf[player]})"></span>`;
+  const chip = (player) => player ? `<span class="chip">${dot(player)}${esc(player)}</span>` : "";
+  const teamWithDot = (team) => ownerOf[team] ? `${dot(ownerOf[team])}${esc(team)}` : esc(team);
+  const fmtDate = (d) => { if (!d) return "日付未定"; const t = new Date(d + "T00:00:00+09:00"); return `${t.getMonth() + 1}/${t.getDate()}（${"日月火水木金土"[t.getDay()]}）`; };
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+  fetch("data/data.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { D = d; init(); })
+    .catch(() => { $("#meta").textContent = "データを読み込めませんでした。"; });
+
+  function init() {
+    const byIndex = [...D.players].sort((a, b) => a.index - b.index);
+    byIndex.forEach((p) => { colorOf[p.name] = p.index; p.teams.forEach((t) => (ownerOf[t] = p.name)); });
+    $("#title").textContent = D.title;
+    $("#meta").textContent = `最終更新 ${D.generated_at} ・ J1 ${D.progress.j1_done}/${D.progress.j1_total}試合消化`;
+    renderPodium(); renderChart(byIndex);
+    let rw = 0; new ResizeObserver(() => { const w = $("#chart").clientWidth; if (w && Math.abs(w - rw) > 8) { rw = w; renderChart(byIndex); } }).observe($("#chart")); renderRecent(); renderClubs(byIndex);
+    renderSchedule(byIndex); renderAwards(); renderRules(byIndex);
+    setupTabs();
+  }
+
+  function setupTabs() {
+    const tabs = [...document.querySelectorAll("nav button")];
+    const show = (name) => {
+      tabs.forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
+      document.querySelectorAll("section").forEach((s) => (s.hidden = s.id !== "tab-" + name));
+      store.set("tab", name);
+      if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    };
+    tabs.forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
+    const fromHash = () => { const h = location.hash.slice(1); if (tabs.some((b) => b.dataset.tab === h)) show(h); };
+    window.addEventListener("hashchange", fromHash);
+    const initial = location.hash.slice(1) || store.get("tab");
+    if (initial && tabs.some((b) => b.dataset.tab === initial)) show(initial);
+  }
+
+  function renderPodium() {
+    const top = D.players[0].total;
+    $("#podium").innerHTML = D.players.map((p) => `
+      <div class="card pcard">
+        <div class="bar" style="background:var(--p${p.index})"></div>
+        <div class="rank">${p.rank}位</div>
+        <div class="name">${esc(p.name)}</div>
+        <div class="total">${p.total}<span>pt</span></div>
+        <div class="gap">${p.total === top ? (p.rank === 1 ? "首位" : "") : `首位まで ${top - p.total}pt`}</div>
+        <dl>
+          <dt>J1勝ち点</dt><dd>${p.league}</dd>
+          <dt>ルヴァン</dt><dd class="${cls(p.levain)}">${signed(p.levain)}</dd>
+          <dt>天皇杯</dt><dd class="${cls(p.emperor)}">${signed(p.emperor)}</dd>
+          <dt>表彰</dt><dd class="${cls(p.awards)}">${signed(p.awards)}</dd>
+        </dl>
+        <div class="teams">${p.teams.map(esc).join("・")}</div>
+      </div>`).join("");
+  }
+
+  function renderChart(players) {
+    const H = D.history, n = H.dates.length, el = $("#chart");
+    $("#legend").innerHTML = players.map((p) => `<span>${dot(p.name)}${esc(p.name)}</span>`).join("");
+    if (!n) { el.innerHTML = '<div class="empty">まだデータがありません</div>'; return; }
+    const W = Math.max(320, el.clientWidth || 720), Hh = W < 560 ? 240 : 300, m = { l: 36, r: 72, t: 10, b: 26 };
+    const all = players.flatMap((p) => H.series[p.name]);
+    const ymin = Math.min(0, ...all), ymax = Math.max(10, ...all);
+    const step = niceStep((ymax - ymin) / 5);
+    const y0 = Math.floor(ymin / step) * step, y1 = Math.ceil(ymax / step) * step;
+    const t0 = Date.parse(H.dates[0]), t1 = Date.parse(H.dates[n - 1]) || t0 + 1;
+    const X = (i) => m.l + ((Date.parse(H.dates[i]) - t0) / Math.max(1, t1 - t0)) * (W - m.l - m.r);
+    const Y = (v) => m.t + (1 - (v - y0) / (y1 - y0)) * (Hh - m.t - m.b);
+    let g = "";
+    for (let v = y0; v <= y1 + 1e-9; v += step)
+      g += `<line class="gridline" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    const months = [];
+    const d0 = new Date(t0); let cur = new Date(d0.getFullYear(), d0.getMonth() + 1, 1);
+    while (cur.getTime() <= t1) { months.push(cur); cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); }
+    months.forEach((d) => {
+      const x = m.l + ((d.getTime() - t0) / Math.max(1, t1 - t0)) * (W - m.l - m.r);
+      g += `<text x="${x}" y="${Hh - 6}" text-anchor="middle">${d.getMonth() + 1}月</text>`;
+    });
+    // 末端ラベルの重なりを避ける
+    const ends = players.map((p) => ({ p, y: Y(H.series[p.name][n - 1]), v: H.series[p.name][n - 1] })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    const lines = players.map((p) => {
+      const s = H.series[p.name];
+      const d = s.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+      return `<path class="series" d="${d}" stroke="var(--p${p.index})"/>`;
+    }).join("");
+    const labels = ends.map((e) => `<text class="endlabel" x="${W - m.r + 8}" y="${e.y + 4}">${esc(e.p.name)} ${e.v}</text>`).join("");
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="プレイヤー別の累計ポイント推移">
+      <g class="axis">${g}</g>${lines}${labels}
+      <line class="cross" id="cross" y1="${m.t}" y2="${Hh - m.b}" visibility="hidden"/>
+      <g id="markers"></g>
+      <rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${Hh}" fill="transparent" id="hit"/>
+    </svg><div class="tip" id="tip" hidden></div>`;
+    const svg = el.querySelector("svg"), tip = $("#tip"), cross = $("#cross"), mk = $("#markers");
+    const move = (ev) => {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const x = pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+      let best = 0; for (let i = 1; i < n; i++) if (Math.abs(X(i) - x) < Math.abs(X(best) - x)) best = i;
+      cross.setAttribute("x1", X(best)); cross.setAttribute("x2", X(best)); cross.setAttribute("visibility", "visible");
+      mk.innerHTML = players.map((p) => `<circle cx="${X(best)}" cy="${Y(H.series[p.name][best])}" r="4.5" fill="var(--p${p.index})" stroke="var(--surface)" stroke-width="2"/>`).join("");
+      const rows = [...players].sort((a, b) => H.series[b.name][best] - H.series[a.name][best]);
+      tip.innerHTML = `<div class="t">${fmtDate(H.dates[best])}時点</div>` + rows.map((p) => `<div class="r"><span>${dot(p.name)}${esc(p.name)}</span><b>${H.series[p.name][best]}</b></div>`).join("");
+      tip.hidden = false;
+      const box = el.getBoundingClientRect(), px = (X(best) / W) * box.width;
+      tip.style.left = Math.min(box.width - tip.offsetWidth, Math.max(0, px + (px > box.width / 2 ? -tip.offsetWidth - 12 : 12))) + "px";
+      tip.style.top = "8px";
+    };
+    const leave = () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); mk.innerHTML = ""; };
+    const hit = $("#hit");
+    hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move); hit.addEventListener("pointerleave", leave);
+  }
+  function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+
+  function renderRecent() {
+    const ev = D.events.filter((e) => e.date).slice(-15).reverse();
+    $("#recent").innerHTML = `<tr><th>日付</th><th>プレイヤー</th><th>クラブ</th><th>内容</th><th class="num">pt</th></tr>` +
+      ev.map((e) => `<tr><td>${fmtDate(e.date)}</td><td>${chip(ownerOf[e.team])}</td><td class="team">${esc(e.team)}</td><td>${esc(e.reason)}</td><td class="num ${cls(e.pts)}">${signed(e.pts)}</td></tr>`).join("");
+  }
+
+  function renderClubs(players) {
+    let filter = store.get("clubFilter") || "all", sortKey = "total";
+    const btns = [{ k: "all", l: "全員" }, ...players.map((p) => ({ k: p.name, l: p.name }))];
+    const fbox = $("#club-filter");
+    fbox.innerHTML = `<div class="seg">${btns.map((b) => `<button data-k="${esc(b.k)}">${b.k === "all" ? "" : dot(b.k)}${esc(b.l)}</button>`).join("")}</div>`;
+    const cols = [
+      { k: "total", l: "合計", v: (c) => c.total },
+      { k: "league", l: "J1勝ち点", v: (c) => c.league.pts },
+      { k: "levain", l: "ルヴァン", v: (c) => c.levain.pts },
+      { k: "emperor", l: "天皇杯", v: (c) => c.emperor.pts },
+      { k: "awards", l: "表彰", v: (c) => c.awards_pts },
+    ];
+    const draw = () => {
+      fbox.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === filter));
+      const col = cols.find((c) => c.k === sortKey);
+      const rows = D.clubs.filter((c) => filter === "all" || c.owner === filter).sort((a, b) => col.v(b) - col.v(a));
+      $("#clubs").innerHTML = `<tr><th>クラブ</th><th>保有</th>${cols.map((c) => `<th class="num ${c.k === sortKey ? "sorted" : ""}" data-sort="${c.k}">${c.l}</th>`).join("")}<th>J1成績</th><th>ルヴァン</th><th>天皇杯</th><th>表彰</th></tr>` +
+        rows.map((c) => `<tr>
+          <td class="team">${teamWithDot(c.team)}</td><td>${chip(c.owner)}</td>
+          <td class="num"><b>${c.total}</b></td><td class="num">${c.league.pts}</td>
+          <td class="num ${cls(c.levain.pts)}">${signed(c.levain.pts)}</td><td class="num ${cls(c.emperor.pts)}">${signed(c.emperor.pts)}</td>
+          <td class="num ${cls(c.awards_pts)}">${signed(c.awards_pts)}</td>
+          <td class="muted">${c.league.w}勝${c.league.d}分${c.league.l}敗 ${c.league.gf}-${c.league.ga}</td>
+          <td>${esc(c.levain.status)}</td><td>${esc(c.emperor.status)}</td>
+          <td>${c.awards.map(esc).join("、") || '<span class="muted">—</span>'}</td></tr>`).join("");
+      $("#clubs").querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => { sortKey = th.dataset.sort; draw(); }));
+    };
+    fbox.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.k; store.set("clubFilter", filter); draw(); });
+    draw();
+  }
+
+  function renderSchedule(players) {
+    const st = { when: "upcoming", comp: "all", player: "all" };
+    const groups = {
+      when: [{ k: "upcoming", l: "これから" }, { k: "results", l: "結果" }],
+      comp: [{ k: "all", l: "全大会" }, { k: "J1", l: "J1" }, { k: "ルヴァン", l: "ルヴァン" }, { k: "天皇杯", l: "天皇杯" }],
+      player: [{ k: "all", l: "全員" }, ...players.map((p) => ({ k: p.name, l: p.name }))],
+    };
+    for (const g in groups) {
+      const box = $("#sch-" + g);
+      box.innerHTML = groups[g].map((b) => `<button data-k="${esc(b.k)}">${g === "player" && b.k !== "all" ? dot(b.k) : ""}${esc(b.l)}</button>`).join("");
+      box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st[g] = b.dataset.k; draw(); });
+    }
+    const draw = () => {
+      for (const g in groups) $("#sch-" + g).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === st[g]));
+      let ms = D.schedule.filter((m) => (st.when === "results" ? m.done : !m.done))
+        .filter((m) => st.comp === "all" || m.comp === st.comp)
+        .filter((m) => st.player === "all" || ownerOf[m.home] === st.player || ownerOf[m.away] === st.player);
+      if (st.when === "results") ms = ms.reverse();
+      ms = ms.slice(0, 120);
+      if (!ms.length) { $("#schedule").innerHTML = '<div class="empty">該当する試合はありません</div>'; return; }
+      const days = [];
+      ms.forEach((m) => { const last = days[days.length - 1]; if (last && last.date === m.date) last.ms.push(m); else days.push({ date: m.date, ms: [m] }); });
+      $("#schedule").innerHTML = days.map((d) => `<div class="day"><h3>${fmtDate(d.date)}</h3>${d.ms.map(matchRow).join("")}</div>`).join("") +
+        (ms.length === 120 ? '<p class="note">表示は120試合までです。大会やプレイヤーで絞り込んでください。</p>' : "");
+    };
+    draw();
+  }
+  function matchRow(m) {
+    let sc = `<small>${esc(m.time || "")}</small>vs`, hw = false, aw = false;
+    if (m.done) {
+      hw = m.hs > m.as || (m.hs === m.as && m.pk && m.pk[0] > m.pk[1]);
+      aw = m.as > m.hs || (m.hs === m.as && m.pk && m.pk[1] > m.pk[0]);
+      sc = `${m.hs} - ${m.as}${m.pk ? `<small>PK ${m.pk[0]}-${m.pk[1]}</small>` : ""}`;
+    }
+    const tm = (t, side, win) => `<div class="tm ${side}">${side === "home" ? "" : ownerOf[t] ? dot(ownerOf[t]) : ""}<span class="n ${win ? "win" : ""}">${esc(t)}</span>${side === "home" && ownerOf[t] ? dot(ownerOf[t]).replace("margin-right:6px", "") : ""}</div>`;
+    return `<div class="match"><div class="comp">${esc(m.comp)}<br>${esc(m.section)}</div>${tm(m.home, "home", hw)}<div class="sc">${sc}</div>${tm(m.away, "away", aw)}</div>`;
+  }
+
+  function renderAwards() {
+    $("#awards").innerHTML = D.awards.map((a) => `
+      <div class="card award">
+        <span class="label">${esc(a.label)}</span><span class="state ${a.final ? "final" : "prov"}">${a.final ? "確定" : a.teams.length ? "暫定" : "未定"}</span>
+        <div class="who">${a.teams.length ? a.teams.map((t) => `<span class="chip">${ownerOf[t] ? dot(ownerOf[t]) : ""}${esc(t)}${ownerOf[t] ? `（${esc(ownerOf[t])}）` : ""}</span>`).join("") : '<span class="muted">—</span>'}</div>
+        ${a.detail ? `<div class="detail">${esc(a.detail)}</div>` : ""}
+      </div>`).join("");
+    $("#j1table").innerHTML = `<tr><th class="num">#</th><th>クラブ</th><th>保有</th><th class="num">勝点</th><th class="num">試合</th><th class="num">勝</th><th class="num">分</th><th class="num">敗</th><th class="num">得</th><th class="num">失</th><th class="num">差</th></tr>` +
+      D.standings_j1.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="team">${teamWithDot(r.team)}</td><td>${chip(r.owner)}</td><td class="num"><b>${r.pts}</b></td><td class="num">${r.played}</td><td class="num">${r.w}</td><td class="num">${r.d}</td><td class="num">${r.l}</td><td class="num">${r.gf}</td><td class="num">${r.ga}</td><td class="num">${signed(r.gd)}</td></tr>`).join("");
+    $("#scorers").innerHTML = `<tr><th class="num">#</th><th>選手</th><th>クラブ</th><th class="num">得点</th></tr>` +
+      D.scorers.map((s) => `<tr><td class="num">${s.rank}</td><td>${esc(s.player)}</td><td>${teamWithDot(s.team)}</td><td class="num"><b>${s.goals}</b></td></tr>`).join("");
+    const fouls = Object.entries(D.fouls).sort((a, b) => a[1] - b[1]);
+    $("#fouls").innerHTML = `<tr><th>クラブ</th><th>保有</th><th class="num">反則pt</th></tr>` +
+      fouls.map(([t, v]) => `<tr><td class="team">${teamWithDot(t)}</td><td>${chip(ownerOf[t])}</td><td class="num">${v}</td></tr>`).join("");
+  }
+
+  function renderRules(players) {
+    $("#rosters").innerHTML = players.map((p) => `<div class="card pcard"><div class="bar" style="background:var(--p${p.index})"></div><div class="name">${esc(p.name)}</div><div class="teams" style="font-size:14px;color:var(--text)">${p.teams.map(esc).join("<br>")}</div></div>`).join("");
+    $("#draft-note").textContent = D.draft_note;
+    $("#draft").innerHTML = `<tr><th>巡目</th><th>指名</th><th>プレイヤー</th><th>クラブ</th><th>結果</th></tr>` +
+      D.draft.map((r) => `<tr><td>${r.round}巡目</td><td>${r.turn}回目</td><td>${chip(r.player)}</td><td class="team">${esc(r.team)}</td><td class="${/当選|単独|優先/.test(r.result) ? "" : "muted"}">${esc(r.result)}</td></tr>`).join("");
+  }
+})();
+</script>
+</body>
+</html>
