@@ -1,7 +1,7 @@
 {
  "title": "Jリーグ ドラフトゲーム 2026/27",
  "season": "2026/27",
- "generated_at": "2026-12-06 21:25",
+ "generated_at": "2026-12-10 02:13",
  "progress": {
   "j1_done": 177,
   "j1_total": 380,
@@ -20,9 +20,9 @@
    ],
    "league": 126,
    "levain": -2,
-   "emperor": 8,
+   "emperor": 14,
    "awards": 0,
-   "total": 132,
+   "total": 138,
    "rank": 1
   },
   {
@@ -37,9 +37,9 @@
    ],
    "league": 130,
    "levain": -7,
-   "emperor": 5,
+   "emperor": 9,
    "awards": 0,
-   "total": 128,
+   "total": 132,
    "rank": 2
   },
   {
@@ -54,9 +54,9 @@
    ],
    "league": 109,
    "levain": -4,
-   "emperor": 8,
+   "emperor": 10,
    "awards": 0,
-   "total": 113,
+   "total": 115,
    "rank": 3
   },
   {
@@ -71,9 +71,9 @@
    ],
    "league": 119,
    "levain": -15,
-   "emperor": 3,
+   "emperor": 5,
    "awards": 0,
-   "total": 107,
+   "total": 109,
    "rank": 4
   }
  ],
@@ -98,15 +98,16 @@
     ]
    },
    "emperor": {
-    "pts": 2,
+    "pts": 4,
     "status": "勝ち残り",
     "log": [
-     "3回戦 勝利 +2"
+     "3回戦 勝利 +2",
+     "ラウンド16 勝利 +2"
     ]
    },
    "awards": [],
    "awards_pts": 0,
-   "total": 41
+   "total": 43
   },
   {
    "team": "FC東京",
@@ -129,7 +130,7 @@
    },
    "emperor": {
     "pts": 2,
-    "status": "勝ち残り",
+    "status": "ラウンド16敗退",
     "log": [
      "3回戦 勝利 +2"
     ]
@@ -158,15 +159,16 @@
     ]
    },
    "emperor": {
-    "pts": 2,
+    "pts": 4,
     "status": "勝ち残り",
     "log": [
-     "3回戦 勝利 +2"
+     "3回戦 勝利 +2",
+     "ラウンド16 勝利 +2"
     ]
    },
    "awards": [],
    "awards_pts": 0,
-   "total": 38
+   "total": 40
   },
   {
    "team": "神戸",
@@ -187,7 +189,7 @@
    },
    "emperor": {
     "pts": 2,
-    "status": "勝ち残り",
+    "status": "ラウンド16敗退",
     "log": [
      "3回戦 勝利 +2"
     ]
@@ -216,15 +218,16 @@
     ]
    },
    "emperor": {
-    "pts": 2,
+    "pts": 4,
     "status": "勝ち残り",
     "log": [
-     "3回戦 勝利 +2"
+     "3回戦 勝利 +2",
+     "ラウンド16 勝利 +2"
     ]
    },
    "awards": [],
    "awards_pts": 0,
-   "total": 31
+   "total": 33
   },
   {
    "team": "横浜FM",
@@ -244,43 +247,16 @@
     "log": []
    },
    "emperor": {
-    "pts": 2,
+    "pts": 4,
     "status": "勝ち残り",
     "log": [
-     "3回戦 勝利 +2"
+     "3回戦 勝利 +2",
+     "ラウンド16 勝利 +2"
     ]
    },
    "awards": [],
    "awards_pts": 0,
-   "total": 30
-  },
-  {
-   "team": "川崎F",
-   "owner": "カジ",
-   "league": {
-    "pts": 28,
-    "played": 18,
-    "w": 8,
-    "d": 4,
-    "l": 6,
-    "gf": 32,
-    "ga": 28
-   },
-   "levain": {
-    "pts": 0,
-    "status": "準々決勝敗退",
-    "log": []
-   },
-   "emperor": {
-    "pts": 2,
-    "status": "勝ち残り",
-    "log": [
-     "3回戦 勝利 +2"
-    ]
-   },
-   "awards": [],
-   "awards_pts": 0,
-   "total": 30
+   "total": 32
   },
   {
    "team": "鹿島",
@@ -302,15 +278,44 @@
     ]
    },
    "emperor": {
-    "pts": 2,
+    "pts": 4,
     "status": "勝ち残り",
+    "log": [
+     "3回戦 勝利 +2",
+     "ラウンド16 勝利 +2"
+    ]
+   },
+   "awards": [],
+   "awards_pts": 0,
+   "total": 31
+  },
+  {
+   "team": "川崎F",
+   "owner": "カジ",
+   "league": {
+    "pts": 28,
+    "played": 18,
+    "w": 8,
+    "d": 4,
+    "l": 6,
+    "gf": 32,
+    "ga": 28
+   },
+   "levain": {
+    "pts": 0,
+    "status": "準々決勝敗退",
+    "log": []
+   },
+   "emperor": {
+    "pts": 2,
+    "status": "ラウンド16敗退",
     "log": [
      "3回戦 勝利 +2"
     ]
    },
    "awards": [],
    "awards_pts": 0,
-   "total": 29
+   "total": 30
   },
   {
    "team": "浦和",
@@ -333,7 +338,7 @@
    },
    "emperor": {
     "pts": 2,
-    "status": "勝ち残り",
+    "status": "ラウンド16敗退",
     "log": [
      "3回戦 勝利 +2"
     ]
@@ -363,7 +368,7 @@
    },
    "emperor": {
     "pts": 2,
-    "status": "勝ち残り",
+    "status": "ラウンド16敗退",
     "log": [
      "3回戦 勝利 +2"
     ]
@@ -391,7 +396,7 @@
    },
    "emperor": {
     "pts": 2,
-    "status": "勝ち残り",
+    "status": "ラウンド16敗退",
     "log": [
      "3回戦 勝利 +2"
     ]
@@ -421,7 +426,7 @@
    },
    "emperor": {
     "pts": 2,
-    "status": "勝ち残り",
+    "status": "ラウンド16敗退",
     "log": [
      "3回戦 勝利 +2"
     ]
@@ -450,15 +455,16 @@
     ]
    },
    "emperor": {
-    "pts": 2,
+    "pts": 4,
     "status": "勝ち残り",
     "log": [
-     "3回戦 勝利 +2"
+     "3回戦 勝利 +2",
+     "ラウンド16 勝利 +2"
     ]
    },
    "awards": [],
    "awards_pts": 0,
-   "total": 18
+   "total": 20
   },
   {
    "team": "東京V",
@@ -481,9 +487,40 @@
    },
    "emperor": {
     "pts": 2,
-    "status": "勝ち残り",
+    "status": "ラウンド16敗退",
     "log": [
      "3回戦 勝利 +2"
+    ]
+   },
+   "awards": [],
+   "awards_pts": 0,
+   "total": 17
+  },
+  {
+   "team": "G大阪",
+   "owner": "あつお",
+   "league": {
+    "pts": 16,
+    "played": 17,
+    "w": 3,
+    "d": 7,
+    "l": 7,
+    "gf": 18,
+    "ga": 26
+   },
+   "levain": {
+    "pts": -3,
+    "status": "4回戦敗退",
+    "log": [
+     "4回戦 敗退 -3"
+    ]
+   },
+   "emperor": {
+    "pts": 4,
+    "status": "勝ち残り",
+    "log": [
+     "3回戦 勝利 +2",
+     "ラウンド16 勝利 +2"
     ]
    },
    "awards": [],
@@ -547,36 +584,6 @@
    "awards": [],
    "awards_pts": 0,
    "total": 16
-  },
-  {
-   "team": "G大阪",
-   "owner": "あつお",
-   "league": {
-    "pts": 16,
-    "played": 17,
-    "w": 3,
-    "d": 7,
-    "l": 7,
-    "gf": 18,
-    "ga": 26
-   },
-   "levain": {
-    "pts": -3,
-    "status": "4回戦敗退",
-    "log": [
-     "4回戦 敗退 -3"
-    ]
-   },
-   "emperor": {
-    "pts": 2,
-    "status": "勝ち残り",
-    "log": [
-     "3回戦 勝利 +2"
-    ]
-   },
-   "awards": [],
-   "awards_pts": 0,
-   "total": 15
   },
   {
    "team": "水戸",
@@ -2849,6 +2856,55 @@
    "comp": "J1",
    "pts": 1,
    "reason": "J1 第18節 vs 町田"
+  },
+  {
+   "date": "2026-12-09",
+   "team": "清水",
+   "comp": "天皇杯",
+   "pts": 2,
+   "reason": "天皇杯 ラウンド16 勝利（vs 神戸）"
+  },
+  {
+   "date": "2026-12-09",
+   "team": "町田",
+   "comp": "天皇杯",
+   "pts": 2,
+   "reason": "天皇杯 ラウンド16 勝利（vs 東京V）"
+  },
+  {
+   "date": "2026-12-09",
+   "team": "広島",
+   "comp": "天皇杯",
+   "pts": 2,
+   "reason": "天皇杯 ラウンド16 勝利（vs 京都）"
+  },
+  {
+   "date": "2026-12-09",
+   "team": "横浜FM",
+   "comp": "天皇杯",
+   "pts": 2,
+   "reason": "天皇杯 ラウンド16 勝利（vs 川崎F）"
+  },
+  {
+   "date": "2026-12-09",
+   "team": "鹿島",
+   "comp": "天皇杯",
+   "pts": 2,
+   "reason": "天皇杯 ラウンド16 勝利（vs C大阪）"
+  },
+  {
+   "date": "2026-12-09",
+   "team": "柏",
+   "comp": "天皇杯",
+   "pts": 2,
+   "reason": "天皇杯 ラウンド16 勝利（vs 岡山）"
+  },
+  {
+   "date": "2026-12-09",
+   "team": "G大阪",
+   "comp": "天皇杯",
+   "pts": 2,
+   "reason": "天皇杯 ラウンド16 勝利（vs 浦和）"
   }
  ],
  "history": {
@@ -2897,7 +2953,8 @@
    "2026-11-29",
    "2026-12-04",
    "2026-12-05",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-09"
   ],
   "series": {
    "健吾": [
@@ -2945,7 +3002,8 @@
     96,
     99,
     107,
-    107
+    107,
+    109
    ],
    "庄野": [
     0,
@@ -2992,7 +3050,8 @@
     129,
     129,
     130,
-    132
+    132,
+    138
    ],
    "カジ": [
     3,
@@ -3039,7 +3098,8 @@
     111,
     111,
     113,
-    113
+    113,
+    115
    ],
    "あつお": [
     3,
@@ -3086,7 +3146,8 @@
     119,
     119,
     120,
-    128
+    128,
+    132
    ]
   }
  },
@@ -6405,11 +6466,11 @@
    "time": "18:00",
    "home": "G大阪",
    "away": "浦和",
-   "hs": null,
-   "as": null,
+   "hs": 2,
+   "as": 1,
    "pk": null,
    "venue": "パナスタ",
-   "done": false
+   "done": true
   },
   {
    "comp": "天皇杯",
@@ -6418,11 +6479,11 @@
    "time": "18:30",
    "home": "町田",
    "away": "東京V",
-   "hs": null,
-   "as": null,
+   "hs": 3,
+   "as": 2,
    "pk": null,
    "venue": "Gスタ",
-   "done": false
+   "done": true
   },
   {
    "comp": "天皇杯",
@@ -6431,11 +6492,11 @@
    "time": "19:00",
    "home": "京都",
    "away": "広島",
-   "hs": null,
-   "as": null,
+   "hs": 1,
+   "as": 2,
    "pk": null,
    "venue": "サンガS",
-   "done": false
+   "done": true
   },
   {
    "comp": "天皇杯",
@@ -6444,11 +6505,11 @@
    "time": "19:00",
    "home": "川崎F",
    "away": "横浜FM",
-   "hs": null,
-   "as": null,
+   "hs": 0,
+   "as": 4,
    "pk": null,
    "venue": "U等々力",
-   "done": false
+   "done": true
   },
   {
    "comp": "天皇杯",
@@ -6457,11 +6518,11 @@
    "time": "19:00",
    "home": "柏",
    "away": "岡山",
-   "hs": null,
-   "as": null,
+   "hs": 3,
+   "as": 0,
    "pk": null,
    "venue": "三協F柏",
-   "done": false
+   "done": true
   },
   {
    "comp": "天皇杯",
@@ -6470,11 +6531,14 @@
    "time": "19:00",
    "home": "横浜FC",
    "away": "FC東京",
-   "hs": null,
-   "as": null,
-   "pk": null,
+   "hs": 2,
+   "as": 2,
+   "pk": [
+    4,
+    3
+   ],
    "venue": "ニッパツ",
-   "done": false
+   "done": true
   },
   {
    "comp": "天皇杯",
@@ -6483,11 +6547,14 @@
    "time": "19:00",
    "home": "神戸",
    "away": "清水",
-   "hs": null,
-   "as": null,
-   "pk": null,
+   "hs": 1,
+   "as": 1,
+   "pk": [
+    2,
+    3
+   ],
    "venue": "ノエスタ",
-   "done": false
+   "done": true
   },
   {
    "comp": "天皇杯",
@@ -6496,11 +6563,11 @@
    "time": "19:00",
    "home": "鹿島",
    "away": "C大阪",
-   "hs": null,
-   "as": null,
+   "hs": 2,
+   "as": 0,
    "pk": null,
    "venue": "メルスタ",
-   "done": false
+   "done": true
   },
   {
    "comp": "J1",
@@ -6793,8 +6860,8 @@
    "section": "準々決勝",
    "date": "2026-12-23",
    "time": "未定",
-   "home": "No.73の勝者",
-   "away": "No.74の勝者",
+   "home": "広島",
+   "away": "G大阪",
    "hs": null,
    "as": null,
    "pk": null,
@@ -6806,8 +6873,8 @@
    "section": "準々決勝",
    "date": "2026-12-23",
    "time": "未定",
-   "home": "No.75の勝者",
-   "away": "No.76の勝者",
+   "home": "横浜FC",
+   "away": "横浜FM",
    "hs": null,
    "as": null,
    "pk": null,
@@ -6819,8 +6886,8 @@
    "section": "準々決勝",
    "date": "2026-12-23",
    "time": "未定",
-   "home": "No.77の勝者",
-   "away": "No.78の勝者",
+   "home": "清水",
+   "away": "鹿島",
    "hs": null,
    "as": null,
    "pk": null,
@@ -6832,8 +6899,8 @@
    "section": "準々決勝",
    "date": "2026-12-23",
    "time": "未定",
-   "home": "No.79の勝者",
-   "away": "No.80の勝者",
+   "home": "町田",
+   "away": "柏",
    "hs": null,
    "as": null,
    "pk": null,
