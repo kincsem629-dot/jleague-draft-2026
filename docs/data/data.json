@@ -1,7 +1,7 @@
 {
  "title": "Jリーグ ドラフトゲーム 2026/27",
  "season": "2026/27",
- "generated_at": "2026-12-19 22:28",
+ "generated_at": "2026-12-21 20:03",
  "progress": {
   "j1_done": 199,
   "j1_total": 380,
@@ -7261,19 +7261,6 @@
   },
   {
    "comp": "J1",
-   "section": "第21節第1日",
-   "date": "2027-02-13",
-   "time": "16:00",
-   "home": "町田",
-   "away": "千葉",
-   "hs": null,
-   "as": null,
-   "pk": null,
-   "venue": "Gスタ",
-   "done": false
-  },
-  {
-   "comp": "J1",
    "section": "第21節第2日",
    "date": "2027-02-14",
    "time": "14:00",
@@ -7283,6 +7270,19 @@
    "as": null,
    "pk": null,
    "venue": "MUFG国立",
+   "done": false
+  },
+  {
+   "comp": "J1",
+   "section": "第21節第2日",
+   "date": "2027-02-14",
+   "time": "16:00",
+   "home": "町田",
+   "away": "千葉",
+   "hs": null,
+   "as": null,
+   "pk": null,
+   "venue": "Gスタ",
    "done": false
   },
   {
@@ -7822,19 +7822,6 @@
    "comp": "J1",
    "section": "第26節第1日",
    "date": "2027-03-13",
-   "time": "",
-   "home": "町田",
-   "away": "名古屋",
-   "hs": null,
-   "as": null,
-   "pk": null,
-   "venue": "Gスタ",
-   "done": false
-  },
-  {
-   "comp": "J1",
-   "section": "第26節第1日",
-   "date": "2027-03-13",
    "time": "15:00",
    "home": "東京V",
    "away": "水戸",
@@ -7898,11 +7885,11 @@
   },
   {
    "comp": "J1",
-   "section": "第27節第1日",
-   "date": "2027-03-20",
-   "time": "",
+   "section": "第26節第2日",
+   "date": "2027-03-14",
+   "time": "14:00",
    "home": "町田",
-   "away": "水戸",
+   "away": "名古屋",
    "hs": null,
    "as": null,
    "pk": null,
@@ -8011,6 +7998,19 @@
    "as": null,
    "pk": null,
    "venue": "三協F柏",
+   "done": false
+  },
+  {
+   "comp": "J1",
+   "section": "第27節第2日",
+   "date": "2027-03-21",
+   "time": "16:00",
+   "home": "町田",
+   "away": "水戸",
+   "hs": null,
+   "as": null,
+   "pk": null,
+   "venue": "Gスタ",
    "done": false
   },
   {
@@ -8327,19 +8327,6 @@
   },
   {
    "comp": "J1",
-   "section": "第29節第2日",
-   "date": "2027-04-10",
-   "time": "16:00",
-   "home": "町田",
-   "away": "神戸",
-   "hs": null,
-   "as": null,
-   "pk": null,
-   "venue": "Gスタ",
-   "done": false
-  },
-  {
-   "comp": "J1",
    "section": "第29節第3日",
    "date": "2027-04-11",
    "time": "14:00",
@@ -8375,6 +8362,19 @@
    "as": null,
    "pk": null,
    "venue": "味スタ",
+   "done": false
+  },
+  {
+   "comp": "J1",
+   "section": "第29節第3日",
+   "date": "2027-04-11",
+   "time": "16:00",
+   "home": "町田",
+   "away": "神戸",
+   "hs": null,
+   "as": null,
+   "pk": null,
+   "venue": "Gスタ",
    "done": false
   },
   {
